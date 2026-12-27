@@ -1,0 +1,13 @@
+build*/
+data/
+.venv/
+.env
+__pycache__/
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.so
+*.pyi
+!python/tinytorch/py.typed
+.DS_Store
