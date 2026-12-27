@@ -9,7 +9,7 @@ namespace tt {
 template <class T>
 void matmul_threaded(int64_t m, int64_t k, int64_t n, Matrix<T> a, Matrix<T> b, T* c) {
   // Below this many multiplications, waking the threads costs more than it saves.
-  if (m * k * n < 1'000'000 || num_threads() == 1) return matmul_simd(m, k, n, a, b, c);
+  if (m * k * n < 4'000'000 || num_threads() == 1) return matmul_simd(m, k, n, a, b, c);
   blocked<T, kLanes<T>>(m, k, n, a, b, c, num_threads(),
                         [](int64_t count, auto&& body) { parallel_for(count, body); });
 }

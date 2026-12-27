@@ -81,3 +81,13 @@ if(TT_TESTS)
   add_executable(test_core tests/cpp/test_core.cpp)
   target_link_libraries(test_core PRIVATE tt GTest::gtest_main)
 endif()
+
+if(TT_BENCH)
+  set(BENCHMARK_ENABLE_TESTING OFF)
+  set(BENCHMARK_ENABLE_INSTALL OFF)
+  FetchContent_Declare(benchmark URL https://github.com/google/benchmark/archive/refs/tags/v1.9.4.tar.gz
+                       FIND_PACKAGE_ARGS)
+  FetchContent_MakeAvailable(benchmark)
+  add_executable(bench_matmul bench/bench_matmul.cpp)
+  target_link_libraries(bench_matmul PRIVATE tt benchmark::benchmark)
+endif()

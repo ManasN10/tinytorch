@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 bin="$PWD/.venv/bin"
 cases="${TT_CASES:-50}"
 configure() {
-  "$bin/cmake" --no-warn-unused-cli -S . -B "$1" -G Ninja -DCMAKE_MAKE_PROGRAM="$bin/ninja" -DTT_TESTS=ON \
+  "$bin/cmake" -Wno-unused-cli -S . -B "$1" -G Ninja -DCMAKE_MAKE_PROGRAM="$bin/ninja" -DTT_TESTS=ON \
     -DPython_EXECUTABLE="$bin/python" -DTT_SANITIZE="$2" -DTT_PYTHON="$3" > /dev/null
   "$bin/cmake" --build "$1" > "$1/build.log" 2>&1 || { cat "$1/build.log"; exit 1; }
 }

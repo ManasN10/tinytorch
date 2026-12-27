@@ -17,6 +17,11 @@ _MNIST = {
     "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
 }
 
+_SHAKESPEARE = (
+    "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+    "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+)
+
 
 def download(url: str, sha256: str, folder: Path = FOLDER) -> Path:
     """Fetch a file once. A download that was cut off never takes the final name."""
@@ -42,3 +47,8 @@ def mnist() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         shape = np.frombuffer(raw, ">i4", ndim, 4)
         arrays.append(np.frombuffer(raw, np.uint8, offset=4 + 4 * ndim).reshape(shape))
     return arrays[0], arrays[1], arrays[2], arrays[3]
+
+
+def shakespeare() -> str:
+    """About a million characters from the plays, which are in the public domain."""
+    return download(*_SHAKESPEARE).read_text()
