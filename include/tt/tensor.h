@@ -64,10 +64,10 @@ struct TensorImpl {
   int64_t offset = 0;  // in elements
   DType dtype = DType::f32;
 
-  bool requires_grad = false;           // set by the user, on leaves only
-  Tensor grad;                          // leaves only
-  std::shared_ptr<Node> grad_fn;        // the operation that made this tensor
-  std::shared_ptr<Node> accumulate;     // leaves only: the node that writes `grad`
+  bool requires_grad = false;        // set by the user, on leaves only
+  Tensor grad;                       // leaves only
+  std::shared_ptr<Node> grad_fn;     // the operation that made this tensor
+  std::shared_ptr<Node> accumulate;  // leaves only: the node that writes `grad`
 };
 
 // A view of the same storage with another shape. No graph link.

@@ -31,6 +31,14 @@ endif()
 if(TT_NATIVE)
   target_compile_options(tt PRIVATE -march=native)
 endif()
+# The first three matmul stages stay scalar, so that stage 4 shows what SIMD adds.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  set(TT_SCALAR -fno-vectorize -fno-slp-vectorize)
+else()
+  set(TT_SCALAR -fno-tree-loop-vectorize -fno-tree-slp-vectorize)
+endif()
+set_source_files_properties(src/matmul/naive.cpp src/matmul/reordered.cpp src/matmul/blocked.cpp
+                            PROPERTIES COMPILE_OPTIONS "${TT_SCALAR}")
 if(TT_SANITIZE)
   target_compile_options(tt PUBLIC -fsanitize=${TT_SANITIZE} -fno-sanitize-recover=all
                                    -fno-omit-frame-pointer -g)
@@ -44,11 +52,32 @@ if(TT_PYTHON)
   find_package(nanobind CONFIG REQUIRED)
   nanobind_add_module(_core NOMINSIZE python/bindings.cpp)
   target_link_libraries(_core PRIVATE tt)
+  if(NOT TT_SANITIZE)  # writing the type stub means importing the module
+    nanobind_add_stub(_core_stub MODULE _core DEPENDS _core INCLUDE_PRIVATE  # keeps add_ and mul_
+                      OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/python/tinytorch/_core.pyi
+                      PYTHON_PATH $<TARGET_FILE_DIR:_core>)
+  endif()
   if(SKBUILD)
     install(TARGETS _core LIBRARY DESTINATION tinytorch)
+  elseif(TT_SANITIZE)
+    # Beside a copy of the Python files, so the normal build stays usable.
+    file(COPY python/tinytorch DESTINATION ${CMAKE_BINARY_DIR}/python FILES_MATCHING PATTERN "*.py")
+    set_target_properties(_core PROPERTIES LIBRARY_OUTPUT_DIRECTORY
+                                           ${CMAKE_BINARY_DIR}/python/tinytorch)
   else()
     # Next to the Python files, so PYTHONPATH=python is all a checkout needs.
     set_target_properties(_core PROPERTIES LIBRARY_OUTPUT_DIRECTORY
                                            ${CMAKE_CURRENT_SOURCE_DIR}/python/tinytorch)
   endif()
+endif()
+
+# Uses the installed library if there is one, and downloads it if not.
+include(FetchContent)
+if(TT_TESTS)
+  FetchContent_Declare(GTest URL https://github.com/google/googletest/releases/download/v1.18.0/googletest-1.18.0.tar.gz
+                       FIND_PACKAGE_ARGS)
+  set(INSTALL_GTEST OFF)
+  FetchContent_MakeAvailable(GTest)
+  add_executable(test_core tests/cpp/test_core.cpp)
+  target_link_libraries(test_core PRIVATE tt GTest::gtest_main)
 endif()

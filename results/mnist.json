@@ -1,0 +1,22 @@
+{
+  "epochs": 5,
+  "threads": 4,
+  "machine": "x86_64",
+  "runs": [
+    {
+      "seed": 0,
+      "test_accuracy": 0.9778,
+      "train_seconds": 6.45
+    },
+    {
+      "seed": 1,
+      "test_accuracy": 0.9757,
+      "train_seconds": 6.14
+    },
+    {
+      "seed": 2,
+      "test_accuracy": 0.9759,
+      "train_seconds": 5.86
+    }
+  ]
+}
