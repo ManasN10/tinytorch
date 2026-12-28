@@ -42,13 +42,13 @@ struct Node {
 };
 
 bool grad_enabled();
-struct GradMode {  // turns recording on or off until the end of the scope
-  explicit GradMode(bool on);
-  ~GradMode();
+void set_grad_enabled(bool on);
+struct NoGrad {  // turns recording off until the end of the scope
+  NoGrad() : previous(grad_enabled()) { set_grad_enabled(false); }
+  ~NoGrad() { set_grad_enabled(previous); }
+  NoGrad(const NoGrad&) = delete;
+  NoGrad& operator=(const NoGrad&) = delete;
   bool previous;
-};
-struct NoGrad : GradMode {
-  NoGrad() : GradMode(false) {}
 };
 
 // Anomaly mode: the first operation to produce a NaN throws and says its name.

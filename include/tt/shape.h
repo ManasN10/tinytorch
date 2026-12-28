@@ -26,7 +26,8 @@ Shape broadcast_shapes(const Shape& a, const Shape& b, const char* op);
 Strides broadcast_strides(const Shape& shape, const Strides& strides, const Shape& target);
 
 // Strides for a reshape that shares memory, or nothing if the data must be copied.
-std::optional<Strides> view_strides(const Shape& shape, const Strides& strides, const Shape& target);
+std::optional<Strides> view_strides(const Shape& shape, const Strides& strides,
+                                    const Shape& target);
 
 // Walks `shape` once for N operands at the same time. `row(n, offsets, steps)` is
 // called for each innermost run of n elements: operand k is at offsets[k] and moves

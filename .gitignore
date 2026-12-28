@@ -11,3 +11,5 @@ __pycache__/
 *.pyi
 !python/tinytorch/py.typed
 .DS_Store
+build.log
+demo_loss.png

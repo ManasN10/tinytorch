@@ -1,0 +1,31 @@
+[build-system]
+requires = ["scikit-build-core>=0.11", "nanobind==3.1.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "tinytorch"
+version = "1.0.0"
+description = "A small neural-network library built from nothing in C++, checked against PyTorch"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["numpy>=2.2"]
+
+[tool.scikit-build]
+wheel.packages = ["python/tinytorch"]
+build-dir = "build-wheel"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF", "NPY", "C4"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "python"
+disallow_any_generics = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]

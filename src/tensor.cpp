@@ -120,9 +120,8 @@ Tensor Tensor::empty(const Shape& shape, DType dtype) {
 
 Tensor Tensor::full(const Shape& shape, double value, DType dtype) {
   Tensor out = empty(shape, dtype);
-  dispatch(dtype, [&]<class T>(T) {
-    std::fill_n(out.data<T>(), out.size(), static_cast<T>(value));
-  });
+  dispatch(dtype,
+           [&]<class T>(T) { std::fill_n(out.data<T>(), out.size(), static_cast<T>(value)); });
   return out;
 }
 
@@ -199,7 +198,7 @@ void inplace(const Tensor& dst, const Tensor& src_in, const char* op, Fn&& fn) {
                                 " does not fit into " + to_string(dst.shape()));
   }
   for (size_t d = 0; d < dst.shape().size(); ++d) {
-    if (dst.shape()[d] > 1 && dst.strides()[d] == 0) {
+    if (dst.size() > 0 && dst.shape()[d] > 1 && dst.strides()[d] == 0) {
       throw std::invalid_argument(std::string(op) +
                                   ": the target is an expanded view, so several of its elements "
                                   "are the same memory. clone() it first");
@@ -230,7 +229,8 @@ void inplace(const Tensor& dst, const Tensor& src_in, const char* op, Fn&& fn) {
 }  // namespace
 
 void Tensor::add_(const Tensor& other, double scale) const {
-  inplace(*this, other, "add_", [scale]<class T>(T a, T b) { return a + static_cast<T>(scale) * b; });
+  inplace(*this, other, "add_",
+          [scale]<class T>(T a, T b) { return a + static_cast<T>(scale) * b; });
 }
 void Tensor::mul_(const Tensor& other) const {
   inplace(*this, other, "mul_", []<class T>(T a, T b) { return a * b; });

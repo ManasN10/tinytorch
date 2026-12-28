@@ -33,8 +33,7 @@ struct AccumulateGrad : Node {
 }  // namespace
 
 bool grad_enabled() { return grad_on; }
-GradMode::GradMode(bool on) : previous(grad_on) { grad_on = on; }
-GradMode::~GradMode() { grad_on = previous; }
+void set_grad_enabled(bool on) { grad_on = on; }
 
 void set_anomaly_mode(bool on) { anomaly_on = on; }
 bool anomaly_mode() { return anomaly_on; }
@@ -53,10 +52,9 @@ void check_nan(const Tensor& t, const char* op, const char* phase) {
 
 const Tensor& SavedTensor::get(const char* op) const {
   if (tensor_.version() != version_) {
-    throw std::runtime_error(std::string(op) +
-                             ": a tensor needed for backward was changed in place (version " +
-                             std::to_string(tensor_.version()) + ", expected " +
-                             std::to_string(version_) + ")");
+    throw std::runtime_error(
+        std::string(op) + ": a tensor needed for backward was changed in place (version " +
+        std::to_string(tensor_.version()) + ", expected " + std::to_string(version_) + ")");
   }
   return tensor_;
 }

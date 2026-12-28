@@ -1,0 +1,13 @@
+# Exact versions used for the published results. Only NumPy is needed at run time.
+clang-format==23.1.8
+cmake==4.5.2
+hypothesis==6.179.0
+matplotlib==3.11.2
+mypy==2.5.0
+nanobind==3.1.0
+ninja==1.13.2
+numpy==2.5.5
+pytest-xdist==3.9.0
+pytest==9.2.0
+ruff==0.17.8
+torch==2.16.0
