@@ -4,7 +4,7 @@ Resume here: continue at the first unchecked item. Every step is pushed as soon 
 
 | Milestone | Estimate | Started (UTC) | Finished (UTC) |
 |---|---|---|---|
-| M0 to M6, building | 1 to 1.25 h | Dec 27, 23:38 | Dec 28, 00:15 |
+| M0 to M6, building | 1 to 1.25 h | Dec 27, 23:38 | Dec 28, 00:11 |
 
 ## M0 Smallest loop
 - [x] Storage, tensor handle, graph, add and multiply, one binding
