@@ -21,7 +21,7 @@ echo "3/5 README and results files agree, AI assistance note is the last line"
 
 echo "4/5 no secrets, private files or personal paths in any commit"
 if git log --all -p --format= | grep -nE \
-  '^\+.*(ghp_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/Users/[a-z])'; then
+  '^\+.*(ghp_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9]|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/Users/[a-z])'; then
   echo "found the lines above in the history"; exit 1
 fi
 if git log --all --name-only --format= | grep -E '(^|/)(\.env|HUMAN_TODO\.md)$'; then
