@@ -72,6 +72,9 @@ bench: build  ## Time every matmul stage and PyTorch, then rewrite docs/PERFORMA
 	$(PY) bench/context.py $(if $(NOTE),"$(NOTE)")
 	$(PY) scripts/performance_report.py
 
+release-check:  ## Fresh clone, full verify, README against result files, secrets scan
+	scripts/release_check.sh
+
 clean-data:  ## Show downloaded files and delete them
 	@du -sh data 2>/dev/null || echo "nothing downloaded"
 	rm -rf data
