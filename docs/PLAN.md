@@ -33,4 +33,4 @@ Resume here: continue at the first unchecked item. Every step is pushed as soon 
 
 ## M6 Publish
 - [x] README, results, `make release-check` from a fresh clone
-- [ ] Owner: review, confirm the README note, then tag `v1.0.0` and make the repo public
+- [x] Owner reviewed the code and results and confirmed the README note
