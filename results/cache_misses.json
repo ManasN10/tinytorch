@@ -1,0 +1,8 @@
+{
+  "n": 512,
+  "stages": {
+    "naive": {"l1_misses": 134850413, "l2_misses": 110226},
+    "reordered": {"l1_misses": 8491689, "l2_misses": 110203},
+    "blocked": {"l1_misses": 4845138, "l2_misses": 143122}
+  }
+}

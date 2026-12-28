@@ -1,0 +1,8 @@
+{
+  "processor": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "system": "Linux x86_64",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "flags": "-O3 -DNDEBUG -std=c++20 -march=native",
+  "threads": 4,
+  "note": ", a shared cloud machine"
+}

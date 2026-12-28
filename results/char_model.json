@@ -1,0 +1,33 @@
+{
+  "parameters": 241985,
+  "bigram_loss": 2.4818894321158234,
+  "history": [
+    {
+      "step": 500,
+      "held_out_loss": 2.0307307911247667
+    },
+    {
+      "step": 1000,
+      "held_out_loss": 1.873743119524486
+    },
+    {
+      "step": 1500,
+      "held_out_loss": 1.7820145086086987
+    },
+    {
+      "step": 2000,
+      "held_out_loss": 1.741078971037224
+    },
+    {
+      "step": 2500,
+      "held_out_loss": 1.7099493314970786
+    },
+    {
+      "step": 3000,
+      "held_out_loss": 1.7043286928763757
+    }
+  ],
+  "train_seconds": 283.7,
+  "threads": 4,
+  "sample": "Third you all cunersoldies muster, and dancager 'twell.\nPunicit a love, there on expised;\nAnd, my lies again'd of Roman:\nSword, and in and her taught men! I was then.\n\nISABERLAND:\nGo, cost thou? find off that I man ere\nTo the the cates not it to preceive thee fly.\n\nDUCHESS OF YORK:\nTo have some requ"
+}

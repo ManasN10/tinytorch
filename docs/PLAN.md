@@ -4,7 +4,7 @@ Resume here: continue at the first unchecked item. Every step is pushed as soon 
 
 | Milestone | Estimate | Started (UTC) | Finished (UTC) |
 |---|---|---|---|
-| M0 to M6, building | 1 to 1.25 h | Dec 27, 23:38 | |
+| M0 to M6, building | 1 to 1.25 h | Dec 27, 23:38 | Dec 28, 00:15 |
 
 ## M0 Smallest loop
 - [x] Storage, tensor handle, graph, add and multiply, one binding
@@ -22,15 +22,15 @@ Resume here: continue at the first unchecked item. Every step is pushed as soon 
 
 ## M3 Training
 - [x] Matmul, cross-entropy, embedding, layers, optimizers
-- [ ] Sanitizers (AC3), MNIST (AC4), loss curve against PyTorch (AC5), memory (AC6)
+- [x] Sanitizers (AC3), MNIST (AC4), loss curve against PyTorch (AC5), memory (AC6)
 
 ## M4 Speed
-- [ ] Loop order, blocking, SIMD, threads
-- [ ] Benchmarks, report and chart (AC7)
+- [x] Loop order, blocking, SIMD, threads
+- [x] Benchmarks, report and chart (AC7)
 
 ## M5 Transformer
-- [ ] Character model beats a bigram baseline
+- [x] Character model beats a bigram baseline
 
 ## M6 Publish
-- [ ] README, results, `make release-check` from a fresh clone
+- [x] README, results, `make release-check` from a fresh clone
 - [ ] Owner: review, confirm the README note, then tag `v1.0.0` and make the repo public

@@ -8,6 +8,8 @@ JOBS    ?= 4
 # Plain `make setup` works everywhere. On Linux without a GPU, this saves a 3 GB download:
 #   make setup TORCH_INDEX=https://download.pytorch.org/whl/cpu
 TORCH_INDEX ?=
+# Shown in the report, for example: make bench NOTE="a shared cloud machine"
+NOTE    ?=
 # Long jobs take turns with other projects on this computer, if the helper is installed.
 HEAVY   := $(if $(wildcard $(HOME)/.project-kits/heavy),$(HOME)/.project-kits/heavy,)
 CPP     := $(shell find include src python tests/cpp bench -name '*.h' -o -name '*.cpp' 2>/dev/null)
@@ -56,6 +58,22 @@ test-full: build  ## 500 random cases per operation, then the sanitizers
 
 mnist: build  ## Train on all of MNIST with three seeds
 	$(HEAVY) $(PY) examples/mnist_mlp.py --seeds 0 1 2
+
+chars: build  ## Train the character model and compare it with a bigram baseline
+	$(HEAVY) $(PY) examples/char_transformer.py
+
+bench: build  ## Time every matmul stage and PyTorch, then rewrite docs/PERFORMANCE.md
+	@$(CMAKE) -S . -B build $(CONFIG) -DTT_BENCH=ON > /dev/null
+	@$(CMAKE) --build build
+	$(HEAVY) build/bench_matmul --benchmark_repetitions=10 --benchmark_min_time=0.05s \
+	  --benchmark_enable_random_interleaving=true --benchmark_out_format=json \
+	  --benchmark_out=results/matmul_stages.json > /dev/null
+	$(HEAVY) $(PY) bench/compare_torch.py
+	$(PY) bench/context.py $(if $(NOTE),"$(NOTE)")
+	$(PY) scripts/performance_report.py
+
+release-check:  ## Fresh clone, full verify, README against result files, secrets scan
+	scripts/release_check.sh
 
 clean-data:  ## Show downloaded files and delete them
 	@du -sh data 2>/dev/null || echo "nothing downloaded"
