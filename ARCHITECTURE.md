@@ -31,14 +31,16 @@ flowchart TB
 
 ```text
 tinytorch/
-  CMakeLists.txt  pyproject.toml
-  include/tt/{storage,shape,tensor,node,ops,rng}.h
-  src/{tensor,autograd,ops_unary,ops_binary,ops_reduce,ops_index,ops_loss}.cpp
-  src/matmul/{naive,reordered,blocked,simd,threaded}.cpp
+  CMakeLists.txt  pyproject.toml  requirements-dev.txt
+  include/tt/{storage,shape,tensor,node,ops,matmul,rng}.h
+  src/{tensor,autograd,ops_unary,ops_binary,ops_reduce,ops_index,ops_loss,ops_matmul,rng,threads}.cpp
+  src/matmul/{naive,reordered,blocked,simd,threaded}.cpp  src/matmul/{stages,blocked}.h
   python/tinytorch/{__init__,nn,optim,data}.py
   python/bindings.cpp
-  tests/cpp/  tests/py/{test_values,test_grads,test_views,test_memory}.py
-  bench/{bench_matmul.cpp,compare_torch.py}
+  tests/cpp/  tests/py/{cases,test_values,test_grads,test_views,test_graph,test_training,test_memory,test_examples}.py
+  tests/fixtures/
+  bench/{bench_matmul.cpp,compare_torch.py,context.py}
+  scripts/{sanitize.sh,cache_misses.sh,performance_report.py,check_readme.py,release_check.sh}
   examples/{mnist_mlp,char_transformer}.py
 ```
 
@@ -61,7 +63,7 @@ class Tensor {                      // cheap to copy: a handle
 };                                  // requires_grad, grad, grad_fn
 
 struct Node {
-  std::vector<Edge> parents;        // Edge = {shared_ptr<Node>, output index}
+  std::vector<std::shared_ptr<Node>> parents;  // every operation has one output
   virtual std::vector<Tensor> backward(const Tensor& grad_out) = 0;
 };
 ```
